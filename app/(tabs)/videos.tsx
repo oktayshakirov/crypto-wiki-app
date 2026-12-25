@@ -85,7 +85,7 @@ export default function VideosScreen() {
     if (webViewRef.current) {
       // The sibling tabs pass the ref bare and trip a null-assignability error;
       // no reason to copy that too.
-      registerWebView("videos", webViewRef as React.RefObject<WebView>);
+      registerWebView("videos", webViewRef as React.RefObject<WebView | null>);
     }
     return () => unregisterWebView("videos");
   }, [registerWebView, unregisterWebView]);

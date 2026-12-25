@@ -2,9 +2,9 @@ import React, { createContext, useContext, useRef, ReactNode } from "react";
 import { WebView } from "react-native-webview";
 
 interface WebViewContextType {
-  registerWebView: (id: string, ref: React.RefObject<WebView>) => void;
+  registerWebView: (id: string, ref: React.RefObject<WebView | null>) => void;
   unregisterWebView: (id: string) => void;
-  getWebViewRef: (id: string) => React.RefObject<WebView> | null;
+  getWebViewRef: (id: string) => React.RefObject<WebView | null> | null;
   extractCurrentPageHTML: () => Promise<string | null>;
 }
 
@@ -15,9 +15,9 @@ interface WebViewProviderProps {
 }
 
 export function WebViewProvider({ children }: WebViewProviderProps) {
-  const webViewRefs = useRef<Map<string, React.RefObject<WebView>>>(new Map());
+  const webViewRefs = useRef<Map<string, React.RefObject<WebView | null>>>(new Map());
 
-  const registerWebView = (id: string, ref: React.RefObject<WebView>) => {
+  const registerWebView = (id: string, ref: React.RefObject<WebView | null>) => {
     webViewRefs.current.set(id, ref);
   };
 
